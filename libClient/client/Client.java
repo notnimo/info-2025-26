@@ -32,7 +32,15 @@ public class Client {
     String line = "";
 
     do{
-      line = this.reader.readLine()
+      line = this.reader.readLine();
+      if(line.contains("@@@"))
+        break;
+      response.concat(line).concat("\n");
     }while(true);
+
+    System.out.println("[Client " + socket + "]");
+    System.out.println(" [RX] " + response);
+
+    return response;
   }
 }
