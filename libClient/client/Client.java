@@ -26,8 +26,6 @@ public class Client {
     System.out.println("[Client " + socket + "]");
     System.out.println(" [TX] " + request);
 
-    this.writer.println(request + "bye");
-
     String response = "";
     String line = "";
 
