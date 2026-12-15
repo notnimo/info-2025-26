@@ -1,17 +1,18 @@
 package libClient.client;
 
 import java.io.IOException;
-import java.io.Reader;
-import java.io.Writer;
+import java.io.BufferedReader;
+import java.io.InputStreamReader;
+import java.io.PrintWriter;
 import java.net.Socket;
 
 public class Client {
   private Socket socket;
-  private Writer writer;
-  private Reader reader;
+  private PrintWriter writer;
+  private BufferedReader reader;
 
   public void start(int port, String address) throws IOException{
-    this.socket = new Socket(ip, port);
+    this.socket = new Socket(address, port);
     this.writer = new PrintWriter(socket.getOutputStream(), true);
     this.reader = new BufferedReader(new InputStreamReader(socket.getInputStream()));
   }
@@ -26,14 +27,18 @@ public class Client {
     System.out.println("[Client " + socket + "]");
     System.out.println(" [TX] " + request);
 
+    this.writer.println(request);
+    System.out.println(" [TX] request sent");
+
     String response = "";
     String line = "";
 
     do{
       line = this.reader.readLine();
+      System.out.println(" [RX] line:" + line);
       if(line.contains("@@@"))
         break;
-      response.concat(line).concat("\n");
+        response = response.concat(line).concat("\n");
     }while(true);
 
     System.out.println("[Client " + socket + "]");

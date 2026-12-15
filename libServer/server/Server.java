@@ -27,6 +27,7 @@ public class Server {
     while(true){
       Socket s = serverSocket.accept();
       ClientHandler clientHandler = new ClientHandler(s, library);
+      System.out.println("[Server] + Client connected: " + s);
       clientHandler.start();
     }
     

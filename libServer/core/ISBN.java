@@ -18,6 +18,6 @@ public class ISBN {
       return false;
     }
     ISBN other = (ISBN) obj;
-    return this.code.toLowerCase().contains(other.toString().toLowerCase());
+    return this.code.toLowerCase().equalsIgnoreCase(other.toString().toLowerCase());
   }
 }

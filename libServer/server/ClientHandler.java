@@ -29,18 +29,27 @@ public class ClientHandler extends Thread {
     switch (requestid) {
       case AUTHOR:
         response = library.getBooksByAuthor(requestData);
+        System.out.println("[ClientHandler " + socket + "] + Looking for books written by " + requestData);
         break;
       case TITLE:
         response = library.getBooksByTitle(requestData);
+        System.out.println("[ClientHandler " + socket + "] + Looking for books with title containing " + requestData);
         break;
       case PUBLISHER:
         response = library.getBooksByPublisher(requestData);
+        System.out.println("[ClientHandler " + socket + "] + Looking for books published by " + requestData);
         break;
       case ISBN:
         response = library.getBooksByISBN(requestData);
+        System.out.println("[ClientHandler " + socket + "] + Looking for books with ISBN code " + requestData);
         break;
       case YEAR:
         response = library.getBooksByYear(Integer.parseInt(requestData));
+        System.out.println("[ClientHandler " + socket + "] + Looking for books published in year " + requestData);
+        break;
+      case BYE:
+        response = "Goodbye!";
+        System.out.println("[ClientHandler " + socket + "] + Client requested to close the connection.");
         break;
       default:
         response = "Invalid request ID.";
@@ -51,9 +60,11 @@ public class ClientHandler extends Thread {
 
   @Override
   public void run() {
+    System.out.println("[ClientHandler " + socket + "]: socket started");
     try{
       String request;
       while ((request = reader.readLine()) != null) {
+        System.out.println("[ClientHandler " + socket + "]: started loop");
         System.out.println("[ClientHandler " + socket + "]");
         System.out.println(" [RX] " + request);
 
@@ -63,7 +74,7 @@ public class ClientHandler extends Thread {
 
         writer.println(response + "@@@");
 
-        if(request.contains("bye")){
+        if(request.startsWith(RequestID.BYE.toString())){
           System.out.println("[ClientHandler " + socket + "]");
           System.out.println(" Socket closing");
           break;
