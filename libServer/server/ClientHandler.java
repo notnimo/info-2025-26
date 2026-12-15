@@ -72,9 +72,10 @@ public class ClientHandler extends Thread {
         System.out.println("[ClientHandler " + socket + "]");
         System.out.println(" [TX] " + response);
 
-        writer.println(response + "@@@");
+        writer.println(response);
+        writer.println("@@@");
 
-        if(request.startsWith(RequestID.BYE.toString())){
+        if (request.startsWith(RequestID.BYE.ordinal() + " - ")) {
           System.out.println("[ClientHandler " + socket + "]");
           System.out.println(" Socket closing");
           break;
