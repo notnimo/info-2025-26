@@ -1,8 +1,8 @@
-# info-2025-26
+# info
 
 ## Running the client selector in libClient
 
-From the repository root, download the JLine standalone JAR and compile the client and server:
+download jline and compile everything
 
 ```sh
 mkdir -p lib
@@ -12,16 +12,16 @@ javac --release 25 -cp lib/jline-3.27.1.jar -d out -sourcepath . \
   libClient/SelectorMain.java libServer/Main.java
 ```
 
-In one terminal, start the server:
+start server:
 
 ```sh
 java -cp out libServer.Main
 ```
 
-In another terminal, start the selector:
+start selector:
 
 ```sh
 java -cp "out:lib/jline-3.27.1.jar" libClient.SelectorMain
 ```
 
-Use the Up/Down arrow keys and Enter to choose a query or Exit.
+move with up/down arrows and select with enter
